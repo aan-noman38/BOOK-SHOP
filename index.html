@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DREAM BOOK SHOP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">📚</span><div><h1>DREAM BOOK SHOP</h1><p>Find your next favorite story</p></div></div>
+    <a href="#order" class="cart-link">Order section ↓</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div><span class="eyebrow">A little dream in every book</span><h2>Books that inspire.<br><em>Stories that stay.</em></h2><p>Explore our hand-picked collection and get <strong>5% off</strong> with coupon <b>DREAM5</b>.</p><a class="hero-btn" href="#books">Browse books</a></div>
+      <div class="hero-art" aria-hidden="true"><div class="book book-one">DREAM<br>BIG</div><div class="book book-two">STORIES<br>FOR YOU</div><div class="book book-three">THE<br>JOURNEY</div></div>
+    </section>
+    <section id="books" class="section"><div class="section-head"><div><span class="eyebrow">OUR COLLECTION</span><h2>Featured Books</h2></div><p>Choose a book and add it to your order.</p></div>
+      <div id="book-list" class="book-grid"><p class="loading">Loading books…</p></div>
+    </section>
+    <section id="order" class="section order-section"><div class="section-head"><div><span class="eyebrow">CHECKOUT</span><h2>Your Order</h2></div><p>Fill in your details to confirm.</p></div>
+      <div class="checkout">
+        <div class="order-summary"><h3>Order summary</h3><div id="cart-items"><p class="muted">Your cart is empty. Add a book above.</p></div><div class="coupon-row"><input id="coupon" placeholder="Coupon code (DREAM5)" aria-label="Coupon code"><button id="apply-coupon" type="button">Apply</button></div><p id="coupon-msg" class="coupon-msg"></p><div class="totals"><div><span>Subtotal</span><b id="subtotal">৳0</b></div><div><span>Discount</span><b id="discount">৳0</b></div><div class="grand"><span>Total</span><b id="total">৳0</b></div></div></div>
+        <form id="order-form" class="order-form">
+          <h3>Customer information</h3>
+          <label>Full name<input name="name" type="text" placeholder="Your full name" required></label>
+          <label>Mobile number<input name="mobile" type="tel" placeholder="01XXXXXXXXX" required pattern="01[3-9][0-9]{8}"></label>
+          <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+          <label>Delivery address<textarea name="address" rows="3" placeholder="House, road, area, city" required></textarea></label>
+          <button class="confirm-btn" type="submit">Confirm Order</button><p id="order-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><p>© 2026 DREAM BOOK SHOP · Made for book lovers</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

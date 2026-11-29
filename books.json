@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Computer Security  ;",
+    "author": "Matt Bishop",
+    "price": 450,
+    "description": "A journey of dreams, purpose and finding your own path.",
+    "cover": "c1"
+  },
+  {
+    "id": 2,
+    "title": "Applied Cryptography",
+    "author": "Bruce Schneier",
+    "price": 620,
+    "description": "",
+    "cover": "c2"
+  },
+  {
+    "id": 3,
+    "title": "Hacking: The Art of Exploitation",
+    "author": "Jon Erickson",
+    "price": 520,
+    "description": "",
+    "cover": "c3"
+  },
+  {
+    "id": 4,
+    "title": "Blue Team Field Manual ",
+    "author": " Alan J. White and Ben Clark",
+    "price": 390,
+    "description": "Discover a meaningful, balanced and joyful life.",
+    "cover": "c4"
+  },
+  {
+    "id": 5,
+    "title": "Network Security Essentials ",
+    "author": " William Stallings",
+    "price": 999,
+    "description": "A different way to think about money and financial freedom.",
+    "cover": "c5"
+  },
+  {
+    "id": 6,
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "price": 550,
+    "description": "Learn to focus deeply and create valuable work.",
+    "cover": "c6"
+  }
+]

@@ -1,0 +1,58 @@
+[
+    {
+        "customer": {
+            "name": "trerttyt",
+            "mobile": "01610346894",
+            "email": "abdullah.a29@uttarauniversity.edu.bd",
+            "address": "Gazipur Road"
+        },
+        "items": [
+            {
+                "id": 1,
+                "title": "The Alchemist",
+                "price": 450,
+                "quantity": 1
+            },
+            {
+                "id": 2,
+                "title": "Atomic Habits",
+                "price": 620,
+                "quantity": 1
+            }
+        ],
+        "coupon": "",
+        "subtotal": 1070,
+        "discount": 0,
+        "total": 1070,
+        "orderId": "DBS-261129-0001",
+        "createdAt": "2026-11-29T14:40:46+01:00"
+    },
+    {
+        "customer": {
+            "name": "ABDULLAH AL NOMAN 2243081038",
+            "mobile": "01610346894",
+            "email": "abdullah.a29@uttarauniversity.edu.bd",
+            "address": "Gazipur Road"
+        },
+        "items": [
+            {
+                "id": 4,
+                "title": "Ikigai",
+                "price": 390,
+                "quantity": 1
+            },
+            {
+                "id": 5,
+                "title": "Rich Dad Poor Dad",
+                "price": 480,
+                "quantity": 1
+            }
+        ],
+        "coupon": "",
+        "subtotal": 870,
+        "discount": 0,
+        "total": 870,
+        "orderId": "DBS-261129-0002",
+        "createdAt": "2026-11-29T15:06:32+01:00"
+    }
+]
