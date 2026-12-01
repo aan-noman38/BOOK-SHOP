@@ -20,19 +20,20 @@ function renderBooks() {
       <h3>${book.title}</h3><p class="author">by ${book.author}</p>
       <p class="description">${book.description}</p>
       <div class="card-bottom"><span class="price">৳${book.price}</span>
-      <button class="add-btn" onclick="addToCart(${book.id})">Add to order</button></div>
+      <button class="add-btn" ${Number(book.stock??999)>0?'':'disabled'} onclick="addToCart(${book.id})">${Number(book.stock??999)>0?'Add to order':'Out of stock'}</button><small>Stock: ${book.stock??'—'}</small></div>
     </article>`).join('');
 }
 
 function addToCart(id) {
-  cart[id] = (cart[id] || 0) + 1;
-  renderCart();
+  const book=books.find(b=>b.id===id); if(!book)return;
+  if((cart[id]||0)>=Number(book.stock??999999)){alert('No more stock available for this book.');return;}
+  cart[id] = (cart[id] || 0) + 1; renderCart();
 }
 
 function changeQty(id, delta) {
-  cart[id] = (cart[id] || 0) + delta;
-  if (cart[id] <= 0) delete cart[id];
-  renderCart();
+  const book=books.find(b=>b.id===id);if(!book)return;
+  const next=(cart[id]||0)+delta;if(next>Number(book.stock??999999)){alert('Stock limit reached.');return;}
+  cart[id]=next;if(cart[id]<=0)delete cart[id];renderCart();
 }
 
 function removeItem(id) {
@@ -97,7 +98,7 @@ $('#order-form').addEventListener('submit', async (event) => {
     const result = await response.json();
     if (!response.ok) throw new Error(result.message || 'Order could not be saved');
     message.style.color = 'var(--green)';
-    message.textContent = `Order confirmed! Your order ID is ${result.orderId}.`;
+    message.innerHTML = `Order confirmed! Your order ID is ${result.orderId}. <a target="_blank" href="${result.invoiceUrl}">Print invoice / Save PDF</a>${result.emailSent ? ' <br>Confirmation email with PDF invoice sent.' : ' <br>Email was not sent (SMTP setup may be pending). Order is saved.'}`;
     cart = {}; couponApplied = false; $('#coupon').value = ''; $('#coupon-msg').textContent = '';
     renderCart(); event.target.reset();
   } catch (error) {

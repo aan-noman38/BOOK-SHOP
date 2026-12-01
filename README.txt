@@ -1,17 +1,38 @@
-DREAM BOOK SHOP - Project files
+DREAM BOOK SHOP - Complete project with Admin, SMTP email + PDF invoice attachment
 
-Features:
-- Book catalog loaded from books.json using AJAX (fetch)
-- Add books to order, increase/decrease quantity and remove items (onclick events)
-- Coupon DREAM5 applies 5% discount
-- Customer form: name, mobile, email, address
-- Confirm order uses AJAX POST to order.php and saves orders in orders.json
+Shop features:
+- Book list from books.json via fetch/AJAX
+- Cart controls, coupon DREAM5 (5% discount), checkout
+- PHP saves order and reduces inventory
+- Invoice page can print / Save as PDF
 
-How to run (recommended: XAMPP):
-1. Install XAMPP and start Apache.
-2. Copy the dream_book_shop folder into C:\xampp\htdocs\
-3. Open browser: http://localhost/dream_book_shop/
-4. Add books, coupon (DREAM5), fill customer details, Confirm Order.
-5. Orders will be saved in orders.json.
+Admin features:
+- Admin login URL: http://localhost/DREAM_BOOK_SHOP/admin-login
+- Demo username: admin
+- Demo password: admin123 (change before deployment)
+- Add/edit books, cost/selling price, quantity and stock controls
+- Monthly report and recent orders
 
-Note: Don't open index.html by double-clicking; fetch/AJAX and PHP require a local web server.
+Email feature (SMTP + MIME PDF attachment):
+1. Install Composer if not installed.
+2. Open CMD in C:\xampp\htdocs\DREAM_BOOK_SHOP and run:
+   composer install
+   (installs PHPMailer and Dompdf dependencies from composer.json)
+3. Copy email_config.sample.php inside the project and rename it email_config.local.php.
+   The local config file stays inside your project folder (no extra C-drive folder needed).
+5. Open email_config.local.php and replace:
+   YOUR_GMAIL_ADDRESS@gmail.com with your Gmail address
+   YOUR_16_CHARACTER_APP_PASSWORD with the Gmail App Password
+   (Use Google App Password, not your normal Gmail password.)
+6. Save the config. No real Gmail password/App Password is included in this ZIP.
+7. Place a test order with a real customer email address. If SMTP settings are valid,
+   customer receives order confirmation with invoice PDF attached.
+
+Security:
+- Real SMTP credentials are stored outside this project folder, so they are not included
+  when the project is zipped/shared or committed to Git.
+- Do not upload the private config file or App Password to GitHub.
+- Email sending failure does not cancel the saved order; checkout shows email status.
+- Keep Gmail App Password private and revoke it from Google Account if exposed.
+
+Starter inventory is demo data; update stock and cost prices in Admin.
