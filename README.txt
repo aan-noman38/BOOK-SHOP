@@ -6,6 +6,7 @@ Shop features:
 - PHP saves order and reduces inventory
 - Invoice page can print / Save as PDF
 
+<<<<<<< HEAD
 Admin features:
 - Admin login URL: http://localhost/DREAM_BOOK_SHOP/admin-login
 - Demo username: admin
@@ -36,3 +37,5 @@ Security:
 - Keep Gmail App Password private and revoke it from Google Account if exposed.
 
 Starter inventory is demo data; update stock and cost prices in Admin.
+=======
+>>>>>>> f51c6adf8219184a7cba6c44822faa5cbe9b5f94
